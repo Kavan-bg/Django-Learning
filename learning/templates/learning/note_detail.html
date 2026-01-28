@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 30px;">
+        <div>
+            <h1>{{ note.title }}</h1>
+            <p style="color: #666;">Category: <a href="{% url 'learning:category_detail' note.category.pk %}">{{ note.category.name }}</a></p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="{% url 'learning:note_update' note.pk %}" class="btn" style="width: auto; padding: 10px 20px;">Edit</a>
+            <a href="{% url 'learning:category_detail' note.category.pk %}" class="btn" style="width: auto; padding: 10px 20px; background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);">Back</a>
+        </div>
+    </div>
+    
+    {% if note.content %}
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px;">
+            <h2 style="margin-bottom: 15px;">Content</h2>
+            <p style="white-space: pre-wrap; line-height: 1.6;">{{ note.content }}</p>
+        </div>
+    {% endif %}
+    
+    {% if note.file %}
+        <div style="background: #e8f0fe; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <h2 style="margin-bottom: 15px;">Attached File</h2>
+            <p>
+                <a href="{{ note.file.url }}" target="_blank" class="btn" style="width: auto; padding: 10px 20px;">
+                    📎 Download {{ note.file.name|slice:"15:" }}
+                </a>
+            </p>
+        </div>
+    {% endif %}
+    
+    <div style="color: #999; font-size: 0.9rem;">
+        <p>Created: {{ note.created_at|date:"F d, Y at g:i A" }}</p>
+        {% if note.updated_at != note.created_at %}
+            <p>Last updated: {{ note.updated_at|date:"F d, Y at g:i A" }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

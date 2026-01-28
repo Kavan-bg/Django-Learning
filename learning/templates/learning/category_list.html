@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}My Learning Categories{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1>My Learning Categories</h1>
+        <a href="{% url 'learning:category_create' %}" class="btn" style="width: auto; padding: 12px 30px;">+ Create Category</a>
+    </div>
+    
+    {% if categories %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            {% for category in categories %}
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 10px; color: white;">
+                    <h3 style="margin-bottom: 10px; color: white;">{{ category.name }}</h3>
+                    {% if category.description %}
+                        <p style="margin-bottom: 15px; opacity: 0.9;">{{ category.description|truncatewords:20 }}</p>
+                    {% endif %}
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <a href="{% url 'learning:category_detail' category.pk %}" style="color: white; text-decoration: underline; font-size: 0.9rem;">View →</a>
+                        <a href="{% url 'learning:category_update' category.pk %}" style="color: white; text-decoration: underline; font-size: 0.9rem;">Edit</a>
+                    </div>
+                    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">Created: {{ category.created_at|date:"M d, Y" }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 20px;">You haven't created any learning categories yet.</p>
+            <a href="{% url 'learning:category_create' %}" class="btn" style="width: auto; padding: 12px 30px;">Create Your First Category</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Category{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Delete Category</h1>
+    
+    <div class="alert alert-warning">
+        <strong>Warning!</strong> Are you sure you want to delete "{{ category.name }}"?
+        <br>This will also delete all notes in this category. This action cannot be undone.
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">Yes, Delete</button>
+    </form>
+    
+    <div class="link-center" style="margin-top: 20px;">
+        <a href="{% url 'learning:category_detail' category.pk %}">Cancel</a>
+    </div>
+</div>
+{% endblock %}

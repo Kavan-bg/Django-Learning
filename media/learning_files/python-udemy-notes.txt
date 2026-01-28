@@ -1,0 +1,345 @@
+
+✅ 1. Dictionary
+
+🧾 In Python terms:
+A dictionary is a collection of key-value pairs.
+
+
+my_dict = {
+    "name": "Alice",
+    "age": 25,
+    "city": "Bangalore"
+}
+
+
+✅ Key Points:
+Keys must be unique
+
+Values can be any type: string, number, list, etc.
+
+Enclosed in { } curly braces
+
+Fast to look up data by key
+========================================================================================================================================
+
+✅ 2. Tuples
+➤ A tuple is a collection of ordered and unchangeable (immutable) items.
+🔹 Syntax:
+python
+Copy code
+my_tuple = ("apple", "banana", "cherry")
+========================================================================================================================================
+
+✅ 3. Sets
+➤ A set is a collection of unordered, unique items.
+🔹 Syntax:
+python
+Copy code
+my_set = {"apple", "banana", "cherry"}
+🔹 Features:
+Unordered (no index)
+
+No duplicate values
+
+Useful for set operations like union, intersection, etc.
+
+eg:
+
+print("banana" in my_set)  # Output: True
+
+my_set.add("orange")       # Adds a new item
+my_set.remove("banana")    # Removes an item
+
+========================================================================================================================================
+✅ 4. Booleans
+➤ A boolean represents True or False values.
+🔹 Syntax:
+python
+Copy code
+is_active = True
+is_logged_in = False
+🔹 Used in:
+Comparisons
+
+Conditions (if/else)
+
+Loops
+
+🧪 Example:
+python
+Copy code
+a = 10
+b = 5
+print(a > b)  # Output: True
+print(a == b) # Output: False
+========================================================================================================================================
+✅ 5. Functions 
+
+🧠 What is a Function in Python?
+A function is a block of code that only runs when you call it. You can use functions to reuse code, so you don't have to write the same thing again and again.
+
+Example:
+python
+Copy code
+def greet(name):
+    print("Hello, " + name)
+	
+greet("Kvn")  # Output: Hello, Kvn
+
+
+💡 Key Points:
+def is the keyword to define a function.
+You can pass parameters (inputs) to a function.
+You can also return values using the return keyword.
+
+🔁 Why Use Functions?
+Avoid repeating code (DRY = Don’t Repeat Yourself)
+Make code easier to understand
+Make debugging easier
+
+
+
+🪄 What is a Lambda Function?
+A lambda is a shortcut to write small functions in one line.
+It’s also called an anonymous function because it has no name.
+
+💡 Syntax:
+lambda arguments: expression
+
+# Normal function
+def square(x):
+    return x * x
+
+**EG=01
+# Lambda function
+square_lambda = lambda x: x * x
+print(square_lambda(5))  # Output: 25
+
+**EG=02
+numbers = [1, 2, 3, 4, 5, 6]
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+print(evens)  # Output: [2, 4, 6]
+
+**EG=03
+pairs = [(1, 'one'), (3, 'three'), (2, 'two'), (4, 'four')]
+sorted_pairs = sorted(pairs, key=lambda x: x[1])
+print(sorted_pairs)
+# Output: [(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]
+
+========================================================================================================================================
+
+✅ 6. SCOPES
+
+🔍 What is Scope?
+Scope is about where a variable can be seen or used in your code.
+
+🧠 Types of Scope in Python
+  LEGB
+
+Scope Type	What It Means	Example
+L - Local			- Inside a function					-Variable defined inside a function.
+E - Enclosing	    -Inside nested functions			-A function inside another function uses a variable from the outer one.
+G - Global	        -Outside all functions	 			-Defined at the top level of the script.
+B - Built-in	    -From Python itself	Functions 		-like print(), len() — always available.
+
+
+1. Local Scope
+
+def my_function():
+    x = 10  # local variable
+    print(x)  # works here
+
+my_function()
+
+----------------------------------------
+2. Global Scope
+x = 5  # global variable
+def show():
+    print(x)  # can access global variable
+
+show()
+print(x)  # works here too
+----------------------------------------
+3. Enclosing Scope
+def outer():
+    y = 20  # enclosing variable
+
+    def inner():
+        print(y)  # inner function uses outer function's variable
+
+    inner()
+
+outer()
+----------------------------------------
+4. Built-in Scope
+
+print("Hello")  # print is built-in
+
+----------------------------------------
+========================================================================================================================================
+✅ 7 OOP's
+
+What is __init__ in Python?
+__init__ is a special method in Python classes.
+It's called automatically when a new object of the class is created.
+It's used to initialize the object's attributes (i.e., set initial values).
+
+class Dog:
+    def __init__(self, name, age):
+        self.name = name    # sets dog's name
+        self.age = age      # sets dog's age
+
+        print("Dog object created!")
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+# Creating an object of Dog
+my_dog = Dog("Tommy", 4)
+---------------------------------------------------------------
+
+🧬 What is Inheritance?
+Inheritance is a way to reuse code in object-oriented programming.
+It means one class (child) can use or "inherit" the properties and behaviors (methods) of another class (parent).
+
+🧑‍🏫 1. Single Inheritance
+👨‍👧 2. Multiple Inheritance
+👨‍👧‍👦 3. Multilevel Inheritance   --Grand--Parent-child
+🧾 4. Hierarchical Inheritanc  --Grand --Parent1--Parent2
+🔄 5. Hybrid Inheritance (Mix of types)  --Mixedup of all
+
+
+
+
+
+# Parent class
+class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def start(self):
+        print(f"{self.brand} engine started.")
+
+# Child class
+class Car(Vehicle):
+    def play_music(self):
+        print("Playing music...")
+
+# Create a Car object
+my_car = Car("Toyota")
+
+# Access parent method
+my_car.start()         # Output: Toyota engine started.
+
+# Access child method
+my_car.play_music()    # Output: Playing music...
+---------------------------------------------------------------
+SPECIAL METHODS
+
+✅ Common Special Methods:
+Method	Purpose	Example use
+__init__	Constructor (runs when object is created)	Initialize object values
+__str__	String representation of object	Print-friendly output
+__len__	Returns length of object	Use with len(obj)
+
+
+class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def __str__(self):
+        return f"{self.title} has {self.pages} pages"
+
+    def __len__(self):
+        return self.pages
+
+book = Book("Python Basics", 200)
+print(book)        # calls __str__
+print(len(book))   # calls __len__
+
+------------------------------------------------------------------------------------------------------------------------------
+
+
+Exceptions
+
+🎯 Summary
+Keyword	Purpose
+try			=	Block of code to test for errors
+except		=	Block to handle the error
+finally		=	Always runs (clean-up code)
+raise		=	Used to manually raise an exception
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+🔍 What is a Regular Expression?
+A Regular Expression (regex) is a pattern used to match strings — like finding phone numbers, email addresses, or specific words in text.
+
+Python provides regex functionality through the built-in re module.
+
+✅ Common Use Cases:
+Find if a pattern exists in a string
+Replace text
+Split text
+Extract specific parts (like emails, digits)
+
+📦 Summary
+re.search() → finds a pattern in the text
+re.findall() → returns all matches
+re.sub() → replaces matched text
+re.match() → checks from the start of the string
+-------------------------------------------------------------------------------------------------------------------------------
+
+📦 What is a Module in Python?
+A module is just a single Python file (with .py extension) that contains functions, classes, or variables you want to reuse.
+
+📦 What is a Package in Python?
+A package is a folder that contains multiple modules (Python files) and an __init__.py file (can be empty). It helps organize large projects.
+
+-------------------------------------------------------------------------------------------------------------------------------
+DECORATOR :
+
+
+🎁 What is a Decorator in Python?
+A decorator is a function that takes another function and adds extra functionality to it — without changing the original function’s code.
+
+Think of it like wrapping a gift
+
+🧠 Why Use Decorators?
+To add logging
+To check permissions
+To measure execution time
+To modify return values
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+🧠 What is __name__ in Python?
+Every Python file (module) has a special built-in variable called __name__.
+When you run a file directly, __name__ is set to "__main__".
+When the file is imported as a module, __name__ is set to the module’s name.
+
+✅ Why use if __name__ == "__main__"?
+To prevent certain code from running when the file is imported by another file.
+
+
+eg:
+#helper.py
+def greet():
+    print("Hello from helper")
+
+if __name__ == "__main__":
+    print("Running directly")
+	
+	
+ #main.py
+ import helper
+helper.greet()
+
+
+# output = Hello from helper
+
+
+
+=======================================================================================================================================================
+															 																				
+	
+	

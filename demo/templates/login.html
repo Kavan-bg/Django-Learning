@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome Back</h1>
+    
+    <!-- Display error message if login fails -->
+    {% if error %}
+        <div class="alert alert-error">
+            <strong>Login Failed:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Display success message if redirected from registration -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" required autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link-center">
+        <p>Don't have an account? <a href="{% url 'users' %}">Sign Up here</a></p>
+    </div>
+</div>
+{% endblock %}

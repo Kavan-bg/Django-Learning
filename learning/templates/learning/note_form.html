@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ title }}</h1>
+    <p style="color: #666; margin-bottom: 20px;">Category: <strong>{{ category.name }}</strong></p>
+    
+    {% if form.errors %}
+        <div class="alert alert-error">
+            <strong>Please fix the following errors:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    
+    <!-- WHY enctype="multipart/form-data"? -->
+    <!-- Required for file uploads - tells browser to send files, not just text -->
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">Note Title:</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <ul class="errorlist">
+                    {% for error in form.title.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.content.id_for_label }}">Content (optional):</label>
+            {{ form.content }}
+            {% if form.content.errors %}
+                <ul class="errorlist">
+                    {% for error in form.content.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.file.id_for_label }}">Upload File (optional):</label>
+            {{ form.file }}
+            {% if form.file.errors %}
+                <ul class="errorlist">
+                    {% for error in form.file.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <small style="color: #666; font-size: 0.875rem; display: block; margin-top: 5px;">
+                You can upload PDFs, images, or other learning materials.
+            </small>
+            {% if note and note.file %}
+                <p style="margin-top: 10px;">
+                    Current file: <a href="{{ note.file.url }}" target="_blank">{{ note.file.name|slice:"15:" }}</a>
+                </p>
+            {% endif %}
+        </div>
+        
+        <button type="submit">Save Note</button>
+    </form>
+    
+    <div class="link-center" style="margin-top: 20px;">
+        {% if note %}
+            <a href="{% url 'learning:category_detail' category.pk %}">Cancel</a>
+        {% else %}
+            <a href="{% url 'learning:category_detail' category.pk %}">Cancel</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
