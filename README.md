@@ -37,15 +37,15 @@ This is a Django learning website built as a practical project to implement Djan
 ## 📁 Project Structure
 
 ```
-demodjango/
+Django_Learning/
 ├── accounts/          # Authentication app (register, login, logout)
 ├── core/              # Core app (home, dashboard)
 ├── learning/          # Learning app (categories, notes, file uploads)
 ├── demo/              # Demo app (legacy)
-├── demodjango/        # Project settings
+├── Django_Learning/  # Project settings
 ├── templates/         # Base templates
 ├── media/             # User uploaded files
-└── manage.py          # Django management script
+└── manage.py         # Django management script
 ```
 
 ## 🚀 Installation & Setup
@@ -58,7 +58,7 @@ demodjango/
 ### Step 1: Navigate to Project Directory
 
 ```bash
-cd demodjango
+cd Django_Learning
 ```
 
 ### Step 2: Create Virtual Environment (if not already created)

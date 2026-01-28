@@ -1,5 +1,5 @@
 """
-URL configuration for demodjango project.
+URL configuration for Django_Learning project.
 
 WHY include()?
 - Includes URLs from each app
